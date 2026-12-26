@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>koko — your Windows screen, seen clearly</title>
+    <meta
+      name="description"
+      content="koko sits quietly beside your Windows clock. Circle anything on your screen—code, contracts, spreadsheets, videos, or math—and see straight to the core, aloud or in silence."
+    />
+    <meta name="theme-color" content="#FF4D1C" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF4D1C'/%3E%3Ccircle cx='21' cy='32' r='10' fill='none' stroke='%2311100E' stroke-width='5'/%3E%3Ccircle cx='43' cy='32' r='10' fill='none' stroke='%2311100E' stroke-width='5'/%3E%3Ccircle cx='21' cy='32' r='3.5' fill='%2311100E'/%3E%3Ccircle cx='43' cy='32' r='3.5' fill='%2311100E'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <noscript>
+      <style>
+        .hero{background:#FF4D1C;position:static}#actor,#word,#pc,#paper,#xray,.sym,.mode-spot{display:none!important}
+        #stage,#view,#close{height:auto!important}#view,#view>*,.step,.close-in{visibility:visible!important;width:auto!important;position:static!important}
+        html:not(.ready) #view{color:#11100E;padding:60px var(--edge);background:#F7F3EA}
+        .step,#word-note{margin-bottom:40px;color:inherit!important}
+      </style>
+    </noscript>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#need">Skip the animation</a>
+
+    <header class="nav" id="nav">
+      <a class="mark" href="#top" aria-label="koko, back to the top" data-on="light">
+        <span aria-hidden="true">k<span class="mo">o</span>k<span class="mo">o</span></span>
+      </a>
+      <nav aria-label="Page" data-on="light">
+        <a href="#modes">Modes</a>
+        <a href="#need">Windows</a>
+        <a href="#close" data-dl>Download</a>
+      </nav>
+    </header>
+
+    <canvas id="actor" aria-hidden="true"></canvas>
+
+    <main id="top">
+      <section class="hero" id="hero">
+        <h1>koko sees your screen and turns it live.</h1>
+        <div class="hero-side">
+          <p>
+            A small Windows companion for anything you’re looking at. Circle it, talk it through, or stay silent.
+          </p>
+          <a class="button" href="#close" data-dl id="hero-cta">Download for Windows</a>
+          <p class="other">Windows 10 &amp; 11 · Free with your Gemini key</p>
+        </div>
+      </section>
+
+      <div id="stage">
+        <div id="view">
+          <div id="word" aria-hidden="true">
+            <span>k</span><span class="o-slot">o</span><span>k</span><span class="o-slot">o</span>
+          </div>
+          <p id="word-note">
+            Two watchful rings that sit quietly by your Windows clock until something on your screen makes you pause.
+          </p>
+
+          <div id="steps">
+            <section class="step">
+              <h2>Circle anything on your screen.</h2>
+              <p>Contracts, code, spreadsheets, videos, or PDFs. Press Ctrl+Shift+K and drag—nothing to upload.</p>
+            </section>
+            <section class="step">
+              <h2>Hear it out loud, or keep it silent.</h2>
+              <p class="said">“This clause renews automatically for twelve months unless you cancel thirty days ahead—and bumps you to the higher tier.”</p>
+            </section>
+            <section class="step">
+              <h2>Switches tabs with you, effortlessly.</h2>
+              <p>Jump from a contract into your code editor—koko spots the blocking await loop and pins the fix right beside it.</p>
+            </section>
+            <section class="step">
+              <h2>Every number checked by code.</h2>
+              <p>Open your sheet, ask “what if I switch?”, and Python verifies every figure before it hits your screen.</p>
+            </section>
+          </div>
+
+          <!-- Simulated Multi-Tab Windows 11 Desktop (1120 x 700) -->
+          <div id="pc" role="img" aria-label="A Windows desktop switching smoothly across a renewal contract, a TypeScript file, and a budget spreadsheet with koko's live breakdown cards.">
+            <div class="pc-in" aria-hidden="true">
+              <div class="tabs">
+                <span class="tab" data-pc-tab="0"><i>PDF</i>Service_Renewal_2026.pdf</span>
+                <span class="tab" data-pc-tab="1"><i class="i-code">TS</i>server.ts</span>
+                <span class="tab" data-pc-tab="2"><i class="i-xls">XLS</i>Q3_Budget.xlsx</span>
+              </div>
+              <div class="bar"><span class="num" id="pc-bar-tag">Page 4 of 18</span><span id="pc-bar-sub">Renewal &amp; Billing Terms</span></div>
+
+              <!-- Sliding 3-Tab Document Track -->
+              <div class="doc-viewport">
+                <div class="doc-track" id="doc-track">
+                  <!-- Tab 0: Contract PDF -->
+                  <div class="page">
+                    <small>SECTION 4.2 · RENEWAL &amp; BILLING TERMS</small>
+                    <h3>Automatic Term Renewal</h3>
+                    <p>
+                      Unless written notice of non-renewal is delivered at least thirty (30) calendar days prior to the anniversary date,
+                      this Agreement renews for successive twelve-month terms at the Standard Tier rate of $29/mo billed annually.
+                    </p>
+                    <div class="page-table">
+                      <div><span>Monthly Starter</span><b>$12 / mo</b></div>
+                      <div><span>Auto-Renew Standard</span><b>$29 / mo</b></div>
+                      <div><span>Notice Window</span><b>30 days prior</b></div>
+                    </div>
+                    <svg class="lasso-rect" id="lasso-rect" viewBox="0 0 596 196" fill="none">
+                      <rect x="3" y="3" width="590" height="190" rx="10" pathLength="1" />
+                    </svg>
+                  </div>
+
+                  <!-- Tab 1: Code Editor (server.ts) -->
+                  <div class="page page-code">
+                    <small>SRC / API / SYNC.TS · LINE 42</small>
+                    <h3>syncWorkspaceFiles()</h3>
+                    <pre class="code-doc"><code><span class="c-dim">40</span>  export async function syncAll(items: File[]) {
+<span class="c-dim">41</span>    const results = [];
+<span class="c-hot">42</span>    <span class="c-hl">for (const file of items) {</span>
+<span class="c-hot">43</span>    <span class="c-hl">  results.push(await uploadOne(file));</span>
+<span class="c-hot">44</span>    <span class="c-hl">}</span>
+<span class="c-dim">45</span>    return results;
+<span class="c-dim">46</span>  }</code></pre>
+                    <p class="code-err">⚠ Latency spike: 2,410 ms for 20 sequential uploads</p>
+                  </div>
+
+                  <!-- Tab 2: Budget Spreadsheet (Q3_Budget.xlsx) -->
+                  <div class="page">
+                    <small>Q3_BUDGET.XLSX · SHEET 2 · TOOLING</small>
+                    <h3>36-Month Cost Forecast</h3>
+                    <div class="sheet-grid">
+                      <div class="sg-head"><span>Plan</span><span>Monthly</span><span>3-Year</span></div>
+                      <div><span>Auto-Renew Tier</span><b>$29</b><b>$1,044</b></div>
+                      <div class="sg-hi"><span>Starter Locked</span><b>$12</b><b>$432</b></div>
+                      <div><span>Net Difference</span><b>−$17</b><b>−$612</b></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 1 (Contract beat) -->
+              <div class="note" id="n1">
+                <h3>The catch</h3>
+                <p>Miss the 30-day window and your bill more than doubles for a full year.</p>
+                <svg viewBox="0 0 300 72" fill="none">
+                  <line x1="18" y1="36" x2="282" y2="36" stroke="#11100E" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="18" y1="36" x2="188" y2="36" stroke="#FF4D1C" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="18" cy="36" r="6" fill="#11100E"/>
+                  <circle cx="188" cy="36" r="8" fill="#FF4D1C"/>
+                  <circle cx="282" cy="36" r="6" fill="#11100E"/>
+                  <text x="18" y="60">Today</text>
+                  <text x="188" y="18" text-anchor="middle" class="t-hot">Day 30 cutoff</text>
+                  <text x="282" y="60" text-anchor="end">Auto-renew</text>
+                </svg>
+              </div>
+
+              <!-- Card 2 (Code beat) -->
+              <div class="note" id="n2">
+                <h3>Sequential bottleneck</h3>
+                <p>Awaiting inside the loop runs files one by one. Batch with <code>Promise.all</code>.</p>
+                <div class="bars">
+                  <div class="bar-row"><span>Loop</span><i style="width:100%"></i><b>2.4s</b></div>
+                  <div class="bar-row is-hot"><span>Batch</span><i style="width:14%"></i><b>0.18s</b></div>
+                </div>
+              </div>
+
+              <!-- Card 3 (Budget code-verified beat -> expands into #paper!) -->
+              <div class="note" id="n3">
+                <h3>3-year total</h3>
+                <p>Switching before Day 30 keeps the lower rate across 36 months.</p>
+                <p class="work">Auto-renew: 36 × $29 = $1,044<br />Switch now: 36 × $12 = $432</p>
+                <p class="formula">Save $612</p>
+                <span class="checked">✓ Checked by code</span>
+              </div>
+
+              <div class="task"><span class="clock">21:42</span></div>
+
+              <div id="island">
+                <span class="isl-text">
+                  <em>Lasso ready · Ctrl+Shift+K</em>
+                  <em>Reading section 4.2</em>
+                  <em>Inspecting server.ts</em>
+                  <em>Running Python</em>
+                  <strong>Circle what lost you.</strong>
+                  <strong>Auto-renews unless cancelled.</strong>
+                  <strong>Await is blocking the loop.</strong>
+                  <strong>Save $612 over 3 years.</strong>
+                </span>
+                <span class="mic"><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+            </div>
+            <svg id="edge" aria-hidden="true"><path pathLength="1" /><path pathLength="1" /></svg>
+          </div>
+
+          <div id="paper"></div>
+
+          <!-- 3. ALL-SEEING X-RAY HORIZON (100% original koko signature — replaces ball-on-a-line!) -->
+          <div id="xray">
+            <span class="sym" aria-hidden="true">{}</span>
+            <span class="sym" aria-hidden="true">§</span>
+            <span class="sym" aria-hidden="true">$</span>
+            <span class="sym" aria-hidden="true">∑</span>
+
+            <h2 id="xray-intro">Whatever’s on your screen—koko sees straight through the noise.</h2>
+
+            <p class="q">“Why is this async loop freezing my whole app?”</p>
+            <p class="q">“What’s actually hidden in this renewal clause?”</p>
+            <p class="q">“Am I paying more on this sheet than I think?”</p>
+            <p class="q">“Break down step three, then check my numbers.”</p>
+
+            <!-- Base Layer: Faint, dense raw Windows clutter outside koko's optical lens -->
+            <div class="xray-layer xray-raw" id="xray-raw" aria-hidden="true">
+              <div class="xitem" data-xi="0">
+                <pre>UnhandledPromiseRejection: pool_timeout (30000ms)
+  at async syncAll (src/api/sync.ts:43:20)
+  at async runBatch (worker/queue.ts:118:9)
+  for (const f of items) await uploadOne(f);</pre>
+              </div>
+              <div class="xitem" data-xi="1">
+                <p class="xraw-legal">
+                  PURSUANT TO CLAUSE 14.3(b), ABSENT WRITTEN NOTICE DELIVERED THIRTY (30) DAYS PRIOR TO ANNIVERSARY, TERM RENEWS AUTOMATICALLY FOR TWELVE (12) MONTHS AT PREVAILING TIER ($29/MO).
+                </p>
+              </div>
+              <div class="xitem" data-xi="2">
+                <pre>Q1: 29  29  29   |  Q2: 29  29  29
+Q3: 29  29  29   |  Q4: 29  29  29
+BASE: 12 × 36 = 432  vs  RENEW: 29 × 36 = 1044</pre>
+              </div>
+              <div class="xitem" data-xi="3">
+                <pre>ÿ + 2ζω₀ẏ + ω₀²y = ω₀²·u(t)
+%OS = 100 · exp(−πζ / √(1 − ζ²))
+Solve ζ for 10% overshoot → ζ ≈ 0.5912</pre>
+              </div>
+            </div>
+
+            <!-- Clarity Layer: Clipped LIVE to koko's moving circular aperture! -->
+            <div class="xray-layer xray-clear" id="xray-clear" aria-hidden="true">
+              <div class="xitem" data-xi="0">
+                <div class="xclear-tag">BOTTLENECK FOUND</div>
+                <div class="xclear-big">Use Promise.all()</div>
+                <div class="xclear-sub">2,410 ms → 180 ms · 13× faster</div>
+              </div>
+              <div class="xitem" data-xi="1">
+                <div class="xclear-tag">AUTO-RENEW TRAP</div>
+                <div class="xclear-big">Cancel by Day 30</div>
+                <div class="xclear-sub">Avoids 2.4× jump to $29/mo</div>
+              </div>
+              <div class="xitem" data-xi="2">
+                <div class="xclear-tag">✓ CHECKED BY CODE</div>
+                <div class="xclear-big">Save $612</div>
+                <div class="xclear-sub">$432 locked vs $1,044 renewed</div>
+              </div>
+              <div class="xitem" data-xi="3">
+                <div class="xclear-tag">✓ CHECKED BY CODE</div>
+                <div class="xclear-big">ζ = 0.59</div>
+                <div class="xclear-sub">Hits 10.0% overshoot cleanly</div>
+              </div>
+            </div>
+
+            <p class="last">
+              Code, contracts, spreadsheets, videos, study notes: if it’s open on Windows, koko gets straight to the point.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <section id="modes">
+        <div class="mode-spot" id="mode-spot"></div>
+        <div>
+          <h2>Five ways koko shows up. Tap one.</h2>
+          <ul>
+            <li><button type="button" data-mode="silent"><span>Silent</span><small>Quiet, zero audio</small></button></li>
+            <li><button type="button" data-mode="kore"><span>Kore</span><small>Warm and direct</small></button></li>
+            <li><button type="button" data-mode="puck"><span>Puck</span><small>Quick and upbeat</small></button></li>
+            <li><button type="button" data-mode="charon"><span>Charon</span><small>Calm and unhurried</small></button></li>
+            <li><button type="button" data-mode="lasso"><span>Lasso</span><small>Circle and touch</small></button></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="need">
+        <h2>What you need, and what stays on your PC.</h2>
+        <dl id="facts">
+          <div>
+            <dt>Windows 10 or 11 (64-bit)</dt>
+            <dd>
+              Built in Rust + native WebView2. Under 20 MB, sits quietly beside your clock, and lets clicks pass straight through to every app underneath.
+            </dd>
+          </div>
+          <div>
+            <dt>Shortcut or voice—your choice</dt>
+            <dd>
+              Press <code>Ctrl+Shift+K</code> anywhere to circle your screen silently, or turn on local wake-word listening for “Hey koko” when you want to talk hands-free.
+            </dd>
+          </div>
+          <div>
+            <dt>Silent library mode built in</dt>
+            <dd>
+              Flip off audio with one click when you’re in an office, class, or coffee shop. Same lasso, same live visual cards, zero sound.
+            </dd>
+          </div>
+          <div>
+            <dt>Your own Gemini key</dt>
+            <dd>
+              Paste a free key from Google AI Studio once. Stored locally in Windows Credential Manager—never routed through a middleman server.
+            </dd>
+          </div>
+          <div>
+            <dt>Strict screen privacy</dt>
+            <dd>
+              Nothing is recorded in the background. Only the exact region you circle—or the active screen when you ask—is sent, and your 24-hour notebook stays on your drive.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="close">
+        <div class="close-in">
+          <h2>Open whatever’s sitting on your screen. Circle it.</h2>
+          <div class="hero-side">
+            <button type="button" class="button" id="dl-final">Download for Windows</button>
+            <p class="other" id="dl-note">Windows 10 &amp; 11 · 64-bit · Free with your Gemini key</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
