@@ -1087,11 +1087,11 @@ $('#dl-final')?.addEventListener('click', () => {
   const note = $('#dl-note');
   if (note) {
     note.textContent =
-      'Downloading koko-windows-x64.zip (Windows 10 & 11 · 64-bit) — extract all files and run koko.exe.';
+      'Downloading koko-setup.exe (Windows 10 & 11 · 64-bit) — run to install with 1-minute setup.';
   }
   const a = document.createElement('a');
-  a.href = './koko-windows-x64.zip';
-  a.download = 'koko-windows-x64.zip';
+  a.href = './koko-setup.exe';
+  a.download = 'koko-setup.exe';
   document.body.appendChild(a);
   a.click();
   a.remove();

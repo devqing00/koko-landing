@@ -3,7 +3,7 @@
 Interactive, borderless landing page for **koko** (Windows AI desktop overlay companion), featuring continuous scroll choreography, living volume-preserving optical eyes, and direct Windows download.
 
 - **Desktop App & MCP Server Repository:** https://github.com/devqing00/koko
-- **Included Windows Build:** `public/koko-windows-x64.zip` (served at `/koko-windows-x64.zip`)
+- **Included Windows Installer:** `public/koko-setup.exe` (served at `/koko-setup.exe`)
 
 ## Run Locally
 
@@ -18,4 +18,4 @@ npm run dev
 npm run build
 ```
 
-Output is written to `dist/`, including `/koko-windows-x64.zip` ready for instant download from the hero and closing CTAs.
+Output is written to `dist/`, including `/koko-setup.exe` ready for instant download from the hero and closing CTAs.
